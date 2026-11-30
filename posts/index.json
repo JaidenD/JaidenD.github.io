@@ -1,5 +1,12 @@
 [
   {
+    "slug": "some-results-on-stlc",
+    "title": "Some Results on STLC",
+    "date": "2026-11-30",
+    "summary": "Two draft papers from a week of working with Claude. Small-time local controllability is not finitely determined, and it is undecidable.",
+    "tags": []
+  },
+  {
     "slug": "chows-theorem",
     "title": "Chow's Theorem, Physics, and Control",
     "date": "2026-06-18",
