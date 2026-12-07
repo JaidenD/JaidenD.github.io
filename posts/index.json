@@ -1,5 +1,12 @@
 [
   {
+    "slug": "cdc-2026-poster",
+    "title": "My CDC 2026 Poster",
+    "date": "2026-12-07",
+    "summary": "This is a poster for my SO(3) path following paper, accepted to IEEE CDC 2026. The format was a digital display, so I took advantage of the medium by making an HTML-based poster with animations.",
+    "tags": []
+  },
+  {
     "slug": "some-results-on-stlc",
     "title": "Some Results on STLC",
     "date": "2026-11-30",
