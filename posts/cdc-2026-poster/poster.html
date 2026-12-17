@@ -335,7 +335,7 @@ body.reader .zoom-head h2{font-size:19px}
 <template id="z-sat">
   <h3>Fig. 1. Tracking and path following</h3>
   <p>Each sphere is the sky around one body. The black curve is the path <span class="m"><svg class="tex" viewBox="0 0 6.365 10.959" style="width:0.639em;height:1.100em;vertical-align:-0.300em" aria-hidden="true" focusable="false"><g><g fill="currentColor"><path transform="translate(0 7.725)" d="M 5.312 -0.406 L 5.265 -1.031 C 5 -0.859 4.734 -0.687 4.437 -0.593 C 4.140 -0.484 3.828 -0.484 3.515 -0.484 C 2.921 -0.484 2.390 -0.796 2.015 -1.265 C 1.609 -1.796 1.406 -2.468 1.406 -3.140 C 1.406 -3.828 1.609 -4.5 2.015 -5.031 C 2.390 -5.5 2.921 -5.812 3.515 -5.812 C 3.781 -5.812 4.062 -5.796 4.328 -5.703 C 4.609 -5.625 4.859 -5.484 5.093 -5.328 L 5.218 -6.078 C 4.953 -6.187 4.671 -6.265 4.375 -6.328 C 4.093 -6.375 3.812 -6.390 3.515 -6.390 C 2.718 -6.390 1.984 -6.031 1.453 -5.453 C 0.890 -4.812 0.593 -3.984 0.593 -3.140 C 0.593 -2.296 0.890 -1.484 1.453 -0.859 C 1.984 -0.265 2.718 0.093 3.515 0.093 C 3.828 0.093 4.156 0.093 4.453 0 C 4.765 -0.078 5.046 -0.25 5.312 -0.406 Z M 5.312 -0.406 "/></g></g></svg></span>, traced by the body&rsquo;s camera axis, and the circle is where the reference points. Both bodies have the same reference and the same gains along the path.</p>
-  <p>Hold both bodies back, move the reference, and let go. The tracking controller takes the shortest rotation to the reference. Path following returns along the path.</p>
+  <p>Hold both bodies back, move the reference, and let go. The tracking controller cuts across to the reference. Path following returns along the path.</p>
 </template>
 <template id="z-frame">
   <h3>Fig. 2. Periodic normal frame</h3>
@@ -355,6 +355,7 @@ body.reader .zoom-head h2{font-size:19px}
 <template id="z-so3">
   <h3>Fig. 5. Both controllers in SO(3)</h3>
   <p>The ball is <span class="m"><svg class="tex" viewBox="0 0 25.599 10.959" style="width:2.569em;height:1.100em;vertical-align:-0.300em" aria-hidden="true" focusable="false"><g><g fill="currentColor"><path transform="translate(0 7.911)" d="M 4.890 -1.859 C 4.890 -2.5 4.593 -2.968 4.375 -3.203 C 3.921 -3.687 3.593 -3.781 2.687 -4 C 2.125 -4.140 1.968 -4.187 1.671 -4.437 C 1.593 -4.5 1.328 -4.781 1.328 -5.203 C 1.328 -5.796 1.859 -6.375 2.75 -6.375 C 3.578 -6.375 4.046 -6.046 4.421 -5.75 L 4.562 -6.531 C 4.015 -6.859 3.484 -7.031 2.765 -7.031 C 1.406 -7.031 0.546 -6.062 0.546 -5.093 C 0.546 -4.671 0.687 -4.265 1.078 -3.843 C 1.484 -3.406 1.921 -3.281 2.5 -3.156 C 3.343 -2.937 3.437 -2.921 3.703 -2.671 C 3.906 -2.5 4.125 -2.171 4.125 -1.75 C 4.125 -1.109 3.578 -0.468 2.687 -0.468 C 2.281 -0.468 1.406 -0.562 0.578 -1.25 L 0.437 -0.468 C 1.296 0.078 2.078 0.218 2.703 0.218 C 4 0.218 4.890 -0.781 4.890 -1.859 Z M 4.890 -1.859 "/><path transform="translate(5.449 7.911)" d="M 6.656 -3.390 C 6.656 -5.453 5.234 -7.031 3.609 -7.031 C 1.937 -7.031 0.546 -5.421 0.546 -3.390 C 0.546 -1.312 2 0.218 3.593 0.218 C 5.234 0.218 6.656 -1.328 6.656 -3.390 Z M 5.796 -3.531 C 5.796 -1.625 4.734 -0.421 3.609 -0.421 C 2.453 -0.421 1.421 -1.656 1.421 -3.531 C 1.421 -5.328 2.5 -6.390 3.593 -6.390 C 4.734 -6.390 5.796 -5.281 5.796 -3.531 Z M 5.796 -3.531 "/></g></g><g><g fill="currentColor"><path transform="translate(12.669 7.911)" d="M 3.25 2.359 C 3.25 2.328 3.25 2.312 3.078 2.140 C 1.859 0.906 1.546 -0.953 1.546 -2.453 C 1.546 -4.156 1.906 -5.875 3.125 -7.093 C 3.25 -7.218 3.25 -7.234 3.25 -7.265 C 3.25 -7.328 3.203 -7.359 3.156 -7.359 C 3.046 -7.359 2.171 -6.687 1.593 -5.453 C 1.093 -4.359 0.968 -3.281 0.968 -2.453 C 0.968 -1.687 1.078 -0.5 1.625 0.609 C 2.203 1.812 3.046 2.453 3.156 2.453 C 3.203 2.453 3.25 2.421 3.25 2.359 Z M 3.25 2.359 "/><path transform="translate(16.484 7.911)" d="M 4.484 -1.671 C 4.484 -2.484 3.859 -3.25 2.843 -3.453 C 3.656 -3.718 4.218 -4.406 4.218 -5.187 C 4.218 -5.984 3.359 -6.531 2.406 -6.531 C 1.421 -6.531 0.671 -5.953 0.671 -5.203 C 0.671 -4.875 0.890 -4.687 1.171 -4.687 C 1.484 -4.687 1.671 -4.906 1.671 -5.187 C 1.671 -5.687 1.218 -5.687 1.062 -5.687 C 1.375 -6.156 2.015 -6.296 2.375 -6.296 C 2.781 -6.296 3.312 -6.078 3.312 -5.187 C 3.312 -5.078 3.296 -4.5 3.046 -4.078 C 2.75 -3.593 2.406 -3.578 2.171 -3.562 C 2.093 -3.546 1.859 -3.531 1.781 -3.531 C 1.703 -3.515 1.640 -3.515 1.640 -3.421 C 1.640 -3.312 1.703 -3.312 1.875 -3.312 L 2.312 -3.312 C 3.109 -3.312 3.468 -2.640 3.468 -1.671 C 3.468 -0.343 2.796 -0.062 2.359 -0.062 C 1.937 -0.062 1.203 -0.218 0.859 -0.796 C 1.203 -0.75 1.515 -0.968 1.515 -1.343 C 1.515 -1.703 1.25 -1.890 0.968 -1.890 C 0.718 -1.890 0.406 -1.75 0.406 -1.328 C 0.406 -0.437 1.328 0.218 2.390 0.218 C 3.593 0.218 4.484 -0.671 4.484 -1.671 Z M 4.484 -1.671 "/><path transform="translate(21.388 7.911)" d="M 2.828 -2.453 C 2.828 -3.218 2.734 -4.406 2.187 -5.515 C 1.593 -6.718 0.75 -7.359 0.656 -7.359 C 0.593 -7.359 0.562 -7.312 0.562 -7.265 C 0.562 -7.234 0.562 -7.218 0.75 -7.031 C 1.703 -6.062 2.265 -4.5 2.265 -2.453 C 2.265 -0.781 1.906 0.953 0.687 2.187 C 0.562 2.312 0.562 2.328 0.562 2.359 C 0.562 2.406 0.593 2.453 0.656 2.453 C 0.75 2.453 1.640 1.781 2.218 0.546 C 2.718 -0.546 2.828 -1.625 2.828 -2.453 Z M 2.828 -2.453 "/></g></g></svg></span> in the axis-angle chart, centred so that this path is a circle. Blue is path following, orange is tracking, and the circle is the reference.</p>
+  <p>Tracking is the same feedback linearization, done in the coordinates of this ball instead of <span class="m"><svg class="tex" viewBox="0 0 5.304 10.959" style="width:0.532em;height:1.100em;vertical-align:-0.300em" aria-hidden="true" focusable="false"><g><g fill="#0e7450"><path transform="translate(0 7.662)" d="M 4.296 -2.437 C 4.343 -2.593 4.375 -2.718 4.375 -2.953 C 4.375 -3.531 4.015 -3.890 3.359 -3.890 C 2.656 -3.890 2.203 -3.437 1.984 -3.125 C 1.953 -3.625 1.578 -3.890 1.187 -3.890 C 0.781 -3.890 0.609 -3.546 0.531 -3.390 C 0.375 -3.093 0.25 -2.562 0.25 -2.531 C 0.25 -2.453 0.359 -2.453 0.359 -2.453 C 0.453 -2.453 0.453 -2.453 0.515 -2.656 C 0.656 -3.281 0.843 -3.703 1.156 -3.703 C 1.296 -3.703 1.421 -3.625 1.421 -3.296 C 1.421 -3.109 1.406 -3.015 1.281 -2.562 L 0.781 -0.515 C 0.75 -0.390 0.703 -0.187 0.703 -0.140 C 0.703 0.015 0.812 0.093 0.953 0.093 C 1.062 0.093 1.218 0.031 1.281 -0.156 C 1.281 -0.171 1.390 -0.578 1.437 -0.796 L 1.640 -1.593 C 1.687 -1.781 1.75 -1.984 1.781 -2.187 C 1.812 -2.234 1.875 -2.531 1.890 -2.578 C 1.906 -2.656 2.187 -3.156 2.484 -3.390 C 2.671 -3.531 2.953 -3.703 3.328 -3.703 C 3.703 -3.703 3.812 -3.406 3.812 -3.078 C 3.812 -3.046 3.812 -2.875 3.718 -2.531 L 2.718 1.531 C 2.687 1.625 2.687 1.671 2.687 1.671 C 2.687 1.796 2.781 1.906 2.937 1.906 C 3.203 1.906 3.265 1.640 3.296 1.546 Z M 4.296 -2.437 "/></g></g></svg></span>, <span class="m"><svg class="tex" viewBox="0 0 4.817 10.959" style="width:0.483em;height:1.100em;vertical-align:-0.300em" aria-hidden="true" focusable="false"><g><g fill="#184f95"><path transform="translate(0 7.859)" d="M 3.640 0.937 C 3.640 0.484 3.281 0.312 3.171 0.265 L 2.593 0.031 C 2.390 -0.031 2.203 -0.109 2 -0.187 L 1.421 -0.406 C 1 -0.578 0.703 -0.859 0.703 -1.265 C 0.703 -1.656 1.078 -2.5 1.890 -2.890 C 2.25 -2.765 2.531 -2.765 2.734 -2.765 C 3.015 -2.765 3.625 -2.765 3.625 -3.062 C 3.625 -3.312 3.218 -3.328 2.843 -3.328 C 2.671 -3.328 2.390 -3.328 2.031 -3.218 C 1.781 -3.468 1.75 -3.781 1.75 -3.968 C 1.75 -4.5 2.093 -5.234 2.812 -5.593 C 2.984 -5.375 3.203 -5.375 3.421 -5.375 C 3.671 -5.375 4.281 -5.375 4.281 -5.671 C 4.281 -5.921 3.859 -5.937 3.484 -5.937 C 3.359 -5.937 3.125 -5.937 2.875 -5.890 C 2.843 -5.984 2.828 -6.046 2.828 -6.203 C 2.828 -6.343 2.875 -6.562 2.875 -6.562 C 2.875 -6.640 2.828 -6.687 2.765 -6.687 C 2.593 -6.687 2.593 -6.25 2.593 -6.218 C 2.593 -6.031 2.640 -5.875 2.656 -5.843 C 1.625 -5.562 0.984 -4.781 0.984 -4.046 C 0.984 -3.687 1.156 -3.296 1.609 -3.031 L 1.484 -2.937 C 0.437 -2.25 0.218 -1.343 0.218 -1 C 0.218 -0.531 0.484 -0.265 0.5 -0.234 C 0.812 0.078 0.890 0.109 1.609 0.390 C 2.187 0.609 2.203 0.609 2.765 0.828 C 2.921 0.906 3.109 0.968 3.109 1.25 C 3.109 1.468 2.937 1.75 2.640 1.75 C 2.218 1.75 1.906 1.531 1.796 1.453 C 1.734 1.406 1.734 1.406 1.687 1.406 C 1.609 1.406 1.593 1.468 1.593 1.5 C 1.593 1.625 2.093 1.968 2.640 1.968 C 3.234 1.968 3.640 1.406 3.640 0.937 Z M 4.031 -5.671 C 3.953 -5.640 3.859 -5.593 3.437 -5.593 C 3.25 -5.593 3.140 -5.593 3.031 -5.671 C 3.187 -5.734 3.390 -5.734 3.484 -5.734 C 3.812 -5.734 3.859 -5.718 4.031 -5.671 Z M 3.375 -3.062 C 3.296 -3.015 3.203 -2.984 2.765 -2.984 C 2.546 -2.984 2.453 -2.984 2.281 -3.062 C 2.5 -3.125 2.718 -3.125 2.828 -3.125 C 3.171 -3.125 3.203 -3.109 3.375 -3.062 Z M 3.375 -3.062 "/></g></g></svg></span>, with the gains of the tangential controller. Its error to the reference then decays like a damped spring in these coordinates, so when it falls behind it cuts across the inside of the circle. Path following goes around it.</p>
   <p>Drag the reference along the path, or hold both bodies back, move the reference, and let go. Drag elsewhere to turn the view.</p>
 </template>
 <template id="z-plots">
@@ -366,7 +367,7 @@ body.reader .zoom-head h2{font-size:19px}
 <script>
 // core.js
 // Geometry of SO(3), the reference path, the tubular coordinates (eta, xi), and the two controllers
-// (path following by feedback linearization in (eta, xi), and a geometric tracking controller).
+// (path following by feedback linearization in (eta, xi), and tracking by feedback linearization in one fixed chart).
 // Runs in the browser (global PF) and in node (module.exports) so it can be checked against sim.py.
 (function (root) {
   'use strict';
@@ -523,16 +524,28 @@ body.reader .zoom-head h2{font-size:19px}
     return { alpha: add(mv(o.J, [vp, vt[0], vt[1]]), mv(Jd, yd)), out: o };
   }
 
-  // Tracking: PD on the log of the attitude error with feedforward, so that
-  // d/dt e_w = -kp e - kd e_w, with e = log(Rd^T R)^vee and e_w = omega - E^T omega_d.
+  // Tracking, for comparison: the same feedback linearization, but in one fixed chart instead of (eta, xi). The chart
+  // is exponential coordinates about Rc, q = log(Rc^T R)^vee: the coordinates of the ball in Fig. 5. It holds the whole
+  // path (at |q| = pi/2) and is valid for |q| < pi. Since q' = Jr(q)^-1 omega, the angular acceleration
+  //   omega' = Jr(q) (v - (d/dt Jr(q)^-1) omega)   gives   q'' = v,
+  // and v = qref'' - kd (q' - qref') - kp (q - qref), with qref(t) = log(Rc^T gamma(eta_ref(t)))^vee, makes the error
+  // e = q - qref obey e'' + kd e' + kp e = 0 exactly, with the gains of the tangential controller.
+  // (RCT is defined with the ball chart below; these run only after the module has loaded.)
+  const chartQ = R => logm(mm(RCT, R));
+  function dJrInv(q, qd, h) {                // d/dt Jr(q)^-1 along q' = qd, by a central difference
+    const a = JrInv(add(q, scl(qd, h))), b = JrInv(sub(q, scl(qd, h))), o = new Array(9);
+    for (let i = 0; i < 9; i++) o[i] = (a[i] - b[i]) / (2 * h); return o;
+  }
+  function chartRef(ref) {                   // qref and its first two time derivatives, from those of eta_ref
+    const q = chartQ(gamma(ref.eta)), Ji = JrInv(q), w = wg(ref.eta), qp = mv(Ji, w);          // dq/deta
+    const qpp = add(mv(dJrInv(q, qp, 1e-5), w), mv(Ji, wgp(ref.eta)));                       // d2q/deta2
+    return { q, qd: scl(qp, ref.etad), qdd: add(scl(qpp, ref.etad * ref.etad), scl(qp, ref.etadd)) };
+  }
   function trAccel(R, w, ref, G) {
     G = G || GAINS;
-    const Rd = gamma(ref.eta), E = mm(tp(Rd), R), e = logm(E);
-    const wd = scl(wg(ref.eta), ref.etad);
-    const wdd = add(scl(wgp(ref.eta), ref.etad * ref.etad), scl(wg(ref.eta), ref.etadd));
-    const Ewd = mtv(E, wd), ew = sub(w, Ewd);
-    const alpha = add(add(scl(cross(ew, Ewd), -1), mtv(E, wdd)), add(scl(e, -G.kp), scl(ew, -G.kd)));
-    return { alpha, e };
+    const q = chartQ(R), qd = mv(JrInv(q), w), r = chartRef(ref), e = sub(q, r.q), ed = sub(qd, r.qd);
+    const v = sub(r.qdd, add(scl(ed, G.kd), scl(e, G.kp)));
+    return { alpha: mv(Jr(q), sub(v, mv(dJrInv(q, qd, 1e-5), w))), e, ed, q };
   }
 
   // One RK4 step of (R, omega) with angular acceleration accel(R, omega, c) evaluated at time fraction c of the step.
@@ -580,7 +593,7 @@ body.reader .zoom-head h2{font-size:19px}
 
   const api = { PI, L, PHI, add, sub, scl, dot, cross, norm, unit, lin, I3, mm, mv, mtv, tp, cols, solve3,
     expm, logm, Jr, JrInv, angleOf, orthonormalize, gamma, wg, wgp, frame, Nxi, Psi, wrapL, wrapHalf, dist,
-    closest, JPsi, outputs, GAINS, pfAccel, trAccel, rk4, quat, ballPoint, chart, RING_R, RC };
+    closest, JPsi, outputs, GAINS, pfAccel, trAccel, chartQ, chartRef, rk4, quat, ballPoint, chart, RING_R, RC };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PF = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
